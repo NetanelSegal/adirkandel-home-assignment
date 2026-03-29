@@ -1,0 +1,22 @@
+---
+description: How the user and agent finalize the assignment together (step size, file scope, evolving rules)
+alwaysApply: true
+---
+
+# Collaboration workflow
+
+## Process
+
+1. **Step by step** — tackle one logical fix or improvement at a time; avoid batching unrelated work in one turn.
+2. **One file per agent run** — do not edit or create multiple files in a single run unless the user explicitly allows it. (Creating one rules file to record workflow is an exception when the user asks to codify rules.)
+3. **Rules are the contract** — before substantive changes, align with `.cursor/rules/` and `MY_ASSIGNMENT_JOURNAL.md` / `ASSIGNMENT.md` as in [assignment-source-of-truth.mdc](assignment-source-of-truth.mdc).
+
+## Evolving rules
+
+- When the user states a new rule or constraint, **add it to this file** under a dated or numbered subsection so future runs stay consistent.
+
+## Rules log (user-stated)
+
+- *(initial)* Finalize the assignment step by step; one file per run; keep rules up to date and follow them; append new user rules to this file.
+- After each backend remediation step: run `npx tsc --noEmit` in `backend/` when types change; append a short **Changelog** entry to `MY_ASSIGNMENT_JOURNAL.md`; use **small, focused git commits** per logical step.
+- A single step may touch multiple files when it is one coherent change (override one-file default only for that case).

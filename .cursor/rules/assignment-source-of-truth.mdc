@@ -1,0 +1,22 @@
+---
+description: Source of truth for scope, backlog, and submission for the home assignment
+alwaysApply: true
+---
+
+# Home assignment — source of truth
+
+## Documents
+
+- **[ASSIGNMENT.md](../../ASSIGNMENT.md)** — official brief: improve codebase, pick **1–2** listed features plus **one** creative feature, document, test, submit.
+- **[MY_ASSIGNMENT_JOURNAL.md](../../MY_ASSIGNMENT_JOURNAL.md)** — running issue list and fix log.
+
+## Workflow
+
+1. Before large or ambiguous changes, re-check ASSIGNMENT.md for deliverables and evaluation focus.
+2. When fixing a journal item, update MY_ASSIGNMENT_JOURNAL.md in the same effort: what was wrong, what changed, key files (brief bullets).
+3. If time is tight, follow ASSIGNMENT.md priority: critical fixes → at least one new feature → documentation.
+
+## Do not guess
+
+- Which options **A–F** to implement, or what the **creative feature** is — ask the user unless the journal already states the choice.
+- Do not expand scope beyond the assignment without explicit user direction.

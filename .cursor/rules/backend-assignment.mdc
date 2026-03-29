@@ -1,0 +1,20 @@
+---
+description: Backend API, auth, Prisma, and security expectations for the home assignment
+globs: backend/**/*.ts
+alwaysApply: false
+---
+
+# Backend (Express + Prisma)
+
+Align with ASSIGNMENT.md: RESTful routes, correct status codes, input validation, secure auth, efficient queries.
+
+## Security and data access
+
+- **Ownership / authorization:** For tasks (and related resources), ensure the authenticated user is allowed to perform the operation (e.g. match `req.userId` to task owner or documented sharing rules). Apply the same idea to **comments** on tasks.
+- **Queries:** Use Prisma’s typed query API; do not build raw SQL from unsanitized user strings.
+- **Secrets:** Do not rely on weak default JWT secrets in real environments; `.env.example` / README should make a strong secret explicit.
+
+## Handlers and schema
+
+- Prefer consistent **try/catch** (or centralized async error wrapper) so failures return proper JSON and status codes.
+- If **[backend/prisma/schema.prisma](../../backend/prisma/schema.prisma)** changes (e.g. unique `User.email`, enums for status/priority), add a migration and keep the client in sync.

@@ -1,0 +1,22 @@
+---
+description: React, API client, UX, and safety for the home assignment frontend
+globs: frontend/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Frontend (React + TypeScript)
+
+Align with ASSIGNMENT.md: hooks, composition, loading and error states, responsive layout, basic accessibility.
+
+## Auth and API
+
+- **Bootstrap:** Expired or invalid token (e.g. 401 on `/auth/me`) must not leave the UI stuck indefinitely — clear auth state and surface recovery (e.g. redirect to login).
+- **After login:** User should reach the main app (e.g. dashboard) without requiring a manual refresh.
+- **Data refresh:** Task lists and related views should update when auth or mutations succeed, without unnecessary full page reloads.
+- **API base URL:** Use environment-based configuration; avoid hardcoded wrong defaults.
+- **Hooks:** Avoid redundant parallel token-validation or profile fetches; consolidate auth state in one clear flow.
+
+## Safety and types
+
+- **HTML:** Do not use `dangerouslySetInnerHTML` for user-controlled comment or task text unless using an explicit, reviewed sanitization approach (or escape and render as text).
+- Keep **shared types** aligned with backend responses to reduce guessing and runtime errors.
